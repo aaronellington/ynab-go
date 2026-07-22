@@ -271,7 +271,7 @@ type PostAccountWrapper struct {
 type SaveAccount struct {
 	Name    string      `json:"name"`
 	Type    AccountType `json:"type"`
-	Balance Milliunits  `json:""`
+	Balance Milliunits  `json:"balance"`
 }
 
 type ScheduledSubTransaction struct {
@@ -361,4 +361,252 @@ type UserResponseData struct {
 
 type User struct {
 	ID UserID `json:"id"`
+}
+
+type CategoryGroupWithCategories struct {
+	CategoryGroup
+	Internal   bool       `json:"internal"`
+	Categories []Category `json:"categories"`
+}
+
+type CategoriesResponse struct {
+	Data CategoriesResponseData `json:"data"`
+}
+
+type CategoriesResponseData struct {
+	CategoryGroups  []CategoryGroupWithCategories `json:"category_groups"`
+	ServerKnowledge int64                         `json:"server_knowledge"`
+}
+
+type CategoryResponse struct {
+	Data CategoryResponseData `json:"data"`
+}
+
+type CategoryResponseData struct {
+	Category Category `json:"category"`
+}
+
+type SaveCategoryResponse struct {
+	Data SaveCategoryResponseData `json:"data"`
+}
+
+type SaveCategoryResponseData struct {
+	Category        Category `json:"category"`
+	ServerKnowledge int64    `json:"server_knowledge"`
+}
+
+type SaveCategory struct {
+	Name *string `json:"name,omitempty"`
+	Note *string `json:"note,omitempty"`
+}
+
+type PatchCategoryWrapper struct {
+	Category SaveCategory `json:"category"`
+}
+
+type SaveMonthCategory struct {
+	Budgeted Milliunits `json:"budgeted"`
+}
+
+type PatchMonthCategoryWrapper struct {
+	Category SaveMonthCategory `json:"category"`
+}
+
+type PayeesResponse struct {
+	Data PayeesResponseData `json:"data"`
+}
+
+type PayeesResponseData struct {
+	Payees          []Payee `json:"payees"`
+	ServerKnowledge int64   `json:"server_knowledge"`
+}
+
+type PayeeResponse struct {
+	Data PayeeResponseData `json:"data"`
+}
+
+type PayeeResponseData struct {
+	Payee Payee `json:"payee"`
+}
+
+type SavePayeeResponse struct {
+	Data SavePayeeResponseData `json:"data"`
+}
+
+type SavePayeeResponseData struct {
+	Payee           Payee `json:"payee"`
+	ServerKnowledge int64 `json:"server_knowledge"`
+}
+
+type SavePayee struct {
+	Name string `json:"name"`
+}
+
+type PatchPayeeWrapper struct {
+	Payee SavePayee `json:"payee"`
+}
+
+type PayeeLocationResponse struct {
+	Data PayeeLocationResponseData `json:"data"`
+}
+
+type PayeeLocationResponseData struct {
+	PayeeLocation PayeeLocation `json:"payee_location"`
+}
+
+type PayeeLocationsResponse struct {
+	Data PayeeLocationsResponseData `json:"data"`
+}
+
+type PayeeLocationsResponseData struct {
+	PayeeLocations []PayeeLocation `json:"payee_locations"`
+}
+
+type MonthSummariesResponse struct {
+	Data MonthSummariesResponseData `json:"data"`
+}
+
+type MonthSummariesResponseData struct {
+	Months          []MonthDetail `json:"months"`
+	ServerKnowledge int64         `json:"server_knowledge"`
+}
+
+type MonthDetailResponse struct {
+	Data MonthDetailResponseData `json:"data"`
+}
+
+type MonthDetailResponseData struct {
+	Month MonthDetail `json:"month"`
+}
+
+type TransactionResponse struct {
+	Data TransactionResponseData `json:"data"`
+}
+
+type TransactionResponseData struct {
+	Transaction TransactionDetail `json:"transaction"`
+}
+
+type SaveTransactionsResponse struct {
+	Data SaveTransactionsResponseData `json:"data"`
+}
+
+type SaveTransactionsResponseData struct {
+	Transaction        *TransactionDetail  `json:"transaction"`
+	Transactions       []TransactionDetail `json:"transactions"`
+	TransactionIDs     []TransactionID     `json:"transaction_ids"`
+	DuplicateImportIDs []string            `json:"duplicate_import_ids"`
+	ServerKnowledge    int64               `json:"server_knowledge"`
+}
+
+type TransactionsImportResponse struct {
+	Data TransactionsImportResponseData `json:"data"`
+}
+
+type TransactionsImportResponseData struct {
+	TransactionIDs []TransactionID `json:"transaction_ids"`
+}
+
+type HybridTransaction struct {
+	TransactionSummary
+	Type                string         `json:"type"`
+	ParentTransactionID *TransactionID `json:"parent_transaction_id"`
+	AccountName         string         `json:"account_name"`
+	PayeeName           *string        `json:"payee_name"`
+	CategoryName        *string        `json:"category_name"`
+}
+
+type HybridTransactionsResponse struct {
+	Data HybridTransactionsResponseData `json:"data"`
+}
+
+type HybridTransactionsResponseData struct {
+	Transactions    []HybridTransaction `json:"transactions"`
+	ServerKnowledge int64               `json:"server_knowledge"`
+}
+
+type SaveSubTransaction struct {
+	Amount     Milliunits  `json:"amount"`
+	PayeeID    *PayeeID    `json:"payee_id,omitempty"`
+	PayeeName  *string     `json:"payee_name,omitempty"`
+	CategoryID *CategoryID `json:"category_id,omitempty"`
+	Memo       *string     `json:"memo,omitempty"`
+}
+
+type SaveTransaction struct {
+	AccountID       AccountID            `json:"account_id"`
+	Date            string               `json:"date"`
+	Amount          Milliunits           `json:"amount"`
+	PayeeID         *PayeeID             `json:"payee_id,omitempty"`
+	PayeeName       *string              `json:"payee_name,omitempty"`
+	CategoryID      *CategoryID          `json:"category_id,omitempty"`
+	Memo            *string              `json:"memo,omitempty"`
+	Cleared         *TransactionStatus   `json:"cleared,omitempty"`
+	Approved        *bool                `json:"approved,omitempty"`
+	FlagColor       *FlagColor           `json:"flag_color,omitempty"`
+	ImportID        *ImportID            `json:"import_id,omitempty"`
+	SubTransactions []SaveSubTransaction `json:"subtransactions,omitempty"`
+}
+
+type SaveTransactionWithID struct {
+	SaveTransaction
+	ID *TransactionID `json:"id,omitempty"`
+}
+
+type PostTransactionsWrapper struct {
+	Transaction  *SaveTransaction  `json:"transaction,omitempty"`
+	Transactions []SaveTransaction `json:"transactions,omitempty"`
+}
+
+type PutTransactionWrapper struct {
+	Transaction SaveTransaction `json:"transaction"`
+}
+
+type PatchTransactionsWrapper struct {
+	Transactions []SaveTransactionWithID `json:"transactions"`
+}
+
+type ScheduledTransactionDetail struct {
+	ScheduledTransactionSummary
+	AccountName     string                    `json:"account_name"`
+	PayeeName       *string                   `json:"payee_name"`
+	CategoryName    *string                   `json:"category_name"`
+	SubTransactions []ScheduledSubTransaction `json:"subtransactions"`
+}
+
+type ScheduledTransactionResponse struct {
+	Data ScheduledTransactionResponseData `json:"data"`
+}
+
+type ScheduledTransactionResponseData struct {
+	ScheduledTransaction ScheduledTransactionDetail `json:"scheduled_transaction"`
+}
+
+type ScheduledTransactionsResponse struct {
+	Data ScheduledTransactionsResponseData `json:"data"`
+}
+
+type ScheduledTransactionsResponseData struct {
+	ScheduledTransactions []ScheduledTransactionSummary `json:"scheduled_transactions"`
+	ServerKnowledge       int64                         `json:"server_knowledge"`
+}
+
+type SaveScheduledTransaction struct {
+	AccountID  AccountID         `json:"account_id"`
+	Date       string            `json:"date"`
+	Amount     Milliunits        `json:"amount"`
+	PayeeID    *PayeeID          `json:"payee_id,omitempty"`
+	PayeeName  *string           `json:"payee_name,omitempty"`
+	CategoryID *CategoryID       `json:"category_id,omitempty"`
+	Memo       *string           `json:"memo,omitempty"`
+	FlagColor  *FlagColor        `json:"flag_color,omitempty"`
+	Frequency  ScheduleFrequency `json:"frequency,omitempty"`
+}
+
+type PostScheduledTransactionWrapper struct {
+	ScheduledTransaction SaveScheduledTransaction `json:"scheduled_transaction"`
+}
+
+type PutScheduledTransactionWrapper struct {
+	ScheduledTransaction SaveScheduledTransaction `json:"scheduled_transaction"`
 }

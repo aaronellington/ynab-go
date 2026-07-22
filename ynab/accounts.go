@@ -23,7 +23,7 @@ func (s *AccountsService) List(
 		path = fmt.Sprintf(
 			"%s?last_knowledge_of_server=%d",
 			path,
-			lastKnowledgeOfServer,
+			*lastKnowledgeOfServer,
 		)
 	}
 

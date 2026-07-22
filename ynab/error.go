@@ -7,7 +7,7 @@ import (
 
 type ErrorResponse struct {
 	ErrorDetail  ErrorDetail    `json:"error"`
-	HTTPResponse *http.Response `json:"_"`
+	HTTPResponse *http.Response `json:"-"`
 }
 
 type ErrorDetail struct {
