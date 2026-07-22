@@ -19,3 +19,31 @@ YNAB API client library for Go.
 ```shell
 go get github.com/aaronellington/ynab-go
 ```
+
+## CLI
+
+A command line client is included in the module root.
+
+### Install
+
+```shell
+go install github.com/aaronellington/ynab-go@latest
+```
+
+### Usage
+
+Provide a [personal access token](https://app.ynab.com/settings/developer) via
+the `--token` flag or the `YNAB_TOKEN` environment variable. Responses are
+printed as JSON.
+
+```shell
+export YNAB_TOKEN="your-access-token"
+
+ynab user
+ynab budgets list
+ynab budgets get <budget-id>
+ynab accounts list <budget-id>
+ynab transactions list <budget-id>
+```
+
+Run `ynab --help` to see all available commands.
