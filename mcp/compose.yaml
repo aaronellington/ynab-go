@@ -1,0 +1,16 @@
+services:
+  mcp-for-ynab:
+    image: ghcr.io/aaronellington/mcp-for-ynab:latest
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      # Only reachable from this host. Point your HTTPS reverse proxy here.
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  data:

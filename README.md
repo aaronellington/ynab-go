@@ -19,3 +19,7 @@ YNAB API client library for Go.
 ```shell
 go get github.com/aaronellington/ynab-go
 ```
+
+## MCP Server
+
+[MCP for YNAB](./mcp/README.md) is a self-hosted MCP server built on this library, published as a Docker image.

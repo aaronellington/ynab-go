@@ -271,7 +271,7 @@ type PostAccountWrapper struct {
 type SaveAccount struct {
 	Name    string      `json:"name"`
 	Type    AccountType `json:"type"`
-	Balance Milliunits  `json:""`
+	Balance Milliunits  `json:"balance"`
 }
 
 type ScheduledSubTransaction struct {

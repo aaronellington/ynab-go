@@ -5,6 +5,7 @@
 /.config/tmp/
 
 # Secrets
+.env
 .env.local
 .env.*.local
 

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strconv"
 )
 
 type client struct {
@@ -44,8 +45,14 @@ func (c *client) Do(request *http.Request, target any) error {
 			HTTPResponse: response,
 		}
 
-		if err := json.Unmarshal(bodyBytes, &responseErr); err != nil {
-			return err
+		// Proxies and gateways can answer with a body that is not JSON. Keep the
+		// status code available to the caller instead of a JSON syntax error.
+		if err := json.Unmarshal(bodyBytes, &responseErr); err != nil || responseErr.ErrorDetail.ID == "" {
+			responseErr.ErrorDetail = ErrorDetail{
+				ID:     strconv.Itoa(response.StatusCode),
+				Name:   "unexpected_response",
+				Detail: http.StatusText(response.StatusCode),
+			}
 		}
 
 		return responseErr
