@@ -4,6 +4,7 @@ name: Main
   push:
     branches:
       - main
+      - mcp-server
     tags:
       - "v*"
 permissions:
