@@ -33,8 +33,8 @@ Run one instance per database. Back up `ENCRYPTION_KEY` separately from the `/da
 
 `ghcr.io/aaronellington/mcp-for-ynab` is published for amd64 and arm64:
 
-- `latest` and `1.2.3`, `1.2` for tagged releases
-- `main` and `sha-…` for every merge to main
+- `latest`, `main` and `sha-…` for every merge to main
+- `1.2.3`, `1.2` and `latest` for tagged releases
 
 ## Tools
 
