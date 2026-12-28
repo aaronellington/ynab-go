@@ -45,7 +45,7 @@ func (s *BudgetsService) Get(
 		path = fmt.Sprintf(
 			"%s?last_knowledge_of_server=%d",
 			path,
-			lastKnowledgeOfServer,
+			*lastKnowledgeOfServer,
 		)
 	}
 
